@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-4415
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.filingcopyingpractice.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-4415")
+  (:iri-base "https://itonami.cloud/ns/filing-copying-practice#")
+
+  (class :filing-copying-practice/DocumentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:filing-copying-practice/DomainGovernedArtifact])
+    (:primary-key :filing-copying-practice/entityId)
+    (:required [:filing-copying-practice/entityId :filing-copying-practice/documentTitle :filing-copying-practice/documentCategory :filing-copying-practice/retentionDays :filing-copying-practice/confidentialityLevel :filing-copying-practice/lastCopiedAt :filing-copying-practice/isArchived])
+    (:invariant "The governor must never dispatch hardware directly; high and safety-critical actions require human sign-off before execution.")
+    (:meaning "governor"))
+
+  (class :filing-copying-practice/FilingAction
+    (:extends [:kotoba/Resource])
+    (:implements [:filing-copying-practice/DomainGovernedArtifact])
+    (:primary-key :filing-copying-practice/entityId)
+    (:required [:filing-copying-practice/entityId :filing-copying-practice/actionType :filing-copying-practice/riskLevel :filing-copying-practice/proposedBy :filing-copying-practice/governorDecision :filing-copying-practice/executedAt :filing-copying-practice/requiresHumanSignoff])
+    (:invariant "No document may be destroyed before its retentionDays have elapsed from the lastCopiedAt timestamp.")
+    (:meaning "policy"))
+
+  (class :filing-copying-practice/ArchiveShelf
+    (:extends [:kotoba/Resource])
+    (:implements [:filing-copying-practice/DomainGovernedArtifact])
+    (:primary-key :filing-copying-practice/entityId)
+    (:required [:filing-copying-practice/entityId :filing-copying-practice/shelfLabel :filing-copying-practice/capacityDocuments :filing-copying-practice/currentOccupancy :filing-copying-practice/climateControlled :filing-copying-practice/lastInspectedAt])
+    (:invariant "The robot may only execute work orders whose associated filing actions have been approved by the governor.")
+    (:meaning "actor"))
+
+  (class :filing-copying-practice/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:filing-copying-practice/DomainGovernedArtifact])
+    (:primary-key :filing-copying-practice/entityId)
+    (:required [:filing-copying-practice/entityId :filing-copying-practice/policyName :filing-copying-practice/appliesToRiskLevel :filing-copying-practice/appliesToCategory :filing-copying-practice/requiresSignoff :filing-copying-practice/isActive :filing-copying-practice/effectiveFrom])
+    (:invariant "Every sealed audit ledger entry must have a valid ledgerHash; any modification after sealing invalidates the chain.")
+    (:meaning "invariant"))
+
+  (class :filing-copying-practice/RobotWorkOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:filing-copying-practice/DomainGovernedArtifact])
+    (:primary-key :filing-copying-practice/entityId)
+    (:required [:filing-copying-practice/entityId :filing-copying-practice/robotId :filing-copying-practice/taskDescription :filing-copying-practice/priority :filing-copying-practice/status :filing-copying-practice/startedAt :filing-copying-practice/completedAt])
+    (:invariant "An archive shelf must never exceed its capacityDocuments; new assignments are rejected when currentOccupancy equals capacity.")
+    (:meaning "invariant"))
+
+  (class :filing-copying-practice/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:filing-copying-practice/DomainGovernedArtifact])
+    (:primary-key :filing-copying-practice/entityId)
+    (:required [:filing-copying-practice/entityId :filing-copying-practice/eventTimestamp :filing-copying-practice/eventType :filing-copying-practice/actorId :filing-copying-practice/relatedEntityId :filing-copying-practice/ledgerHash :filing-copying-practice/isImmutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable record in the audit ledger capturing every governance decision and physical action taken."))
+
+  (relation :filing-copying-practice/documentHasFilingAction
+    (:from :filing-copying-practice/DocumentRecord)
+    (:to :filing-copying-practice/FilingAction)
+    (:foreign-key :filing-copying-practice/entityId))
+
+  (relation :filing-copying-practice/filingActionTargetsDocument
+    (:from :filing-copying-practice/FilingAction)
+    (:to :filing-copying-practice/DocumentRecord)
+    (:foreign-key :filing-copying-practice/entityId))
+
+  (relation :filing-copying-practice/documentStoredOnShelf
+    (:from :filing-copying-practice/DocumentRecord)
+    (:to :filing-copying-practice/ArchiveShelf)
+    (:foreign-key :filing-copying-practice/entityId))
+
+  (relation :filing-copying-practice/governorPolicyGatesAction
+    (:from :filing-copying-practice/GovernorPolicy)
+    (:to :filing-copying-practice/FilingAction)
+    (:foreign-key :filing-copying-practice/entityId))
+
+  (relation :filing-copying-practice/robotWorkOrderProducesAction
+    (:from :filing-copying-practice/RobotWorkOrder)
+    (:to :filing-copying-practice/FilingAction)
+    (:foreign-key :filing-copying-practice/entityId))
+
+  (action :filing-copying-practice/propose-filing-action
+    (:target :filing-copying-practice/FilingAction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new filing action proposal on a document record, routed to the governor for risk assessment."))
+
+  (action :filing-copying-practice/approve-governed-action
+    (:target :filing-copying-practice/FilingAction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a governor approval decision on a pending filing action, enabling robot execution."))
+
+  (action :filing-copying-practice/archive-document-to-shelf
+    (:target :filing-copying-practice/DocumentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a document as archived and assigns it to a specific archive shelf location."))
+
+  (action :filing-copying-practice/dispatch-robot-work-order
+    (:target :filing-copying-practice/RobotWorkOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates and queues a new robot work order for physical document handling tasks."))
+
+  (action :filing-copying-practice/seal-audit-ledger-entry
+    (:target :filing-copying-practice/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Computes the cryptographic hash and marks an audit ledger entry as immutable."))
+
+  (action :filing-copying-practice/activate-governor-policy
+    (:target :filing-copying-practice/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables a governor policy rule so it begins gating matching filing actions."))
+
+)
