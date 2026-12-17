@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FilingAction } from './FilingAction.js';
+import type { Isco4415SchemeEntry } from './Isco4415SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RobotWorkOrder {
+export namespace Isco4415Receipt {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'priority'
-    | 'robotId'
-    | 'startedAt'
-    | 'status'
-    | 'taskDescription'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly producedActions: FilingAction.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco4415SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace RobotWorkOrder {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,33 +70,39 @@ export namespace RobotWorkOrder {
     /**
      *   property status: active
      *
-     *   display name: 'Priority'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly priority: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'ReceiptId'
      */
-    readonly robotId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RootCid'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaskDescription'
+     *   display name: 'SchemeEntryId'
      */
-    readonly taskDescription: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace RobotWorkOrder {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RobotWorkOrder, RobotWorkOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4415Receipt, Isco4415Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RobotWorkOrder.Props = keyof RobotWorkOrder.Props,
-  > = $Osdk.Instance<RobotWorkOrder, OPTIONS, K>;
+    K extends keyof Isco4415Receipt.Props = keyof Isco4415Receipt.Props,
+  > = $Osdk.Instance<Isco4415Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RobotWorkOrder.Props = keyof RobotWorkOrder.Props,
+    K extends keyof Isco4415Receipt.Props = keyof Isco4415Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RobotWorkOrder extends $ObjectTypeDefinition {
+export interface Isco4415Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RobotWorkOrder';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco4415Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RobotWorkOrder.ObjectSet;
-    props: RobotWorkOrder.Props;
-    linksType: RobotWorkOrder.Links;
-    strictProps: RobotWorkOrder.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RobotWorkOrder';
-    description: 'A work order dispatched to the filing-and-copying robot to perform physical document handling tasks.';
-    displayName: 'Robot Work Order';
+    objectSet: Isco4415Receipt.ObjectSet;
+    props: Isco4415Receipt.Props;
+    linksType: Isco4415Receipt.Links;
+    strictProps: Isco4415Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco4415Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-4415.';
+    displayName: 'ISCO-4415 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface RobotWorkOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producedActions: $ObjectMetadata.Link<FilingAction, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco4415SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +193,6 @@ export interface RobotWorkOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,33 +205,39 @@ export interface RobotWorkOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Priority'
+       *   display name: 'OntologyVerificationState'
        */
-      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'ReceiptId'
        */
-      robotId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RootCid'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskDescription'
+       *   display name: 'SchemeEntryId'
        */
-      taskDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface RobotWorkOrder extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RobotWorkOrder';
+    rid: 'ri.Isco4415Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RobotWorkOrder = {
+export const Isco4415Receipt = {
   type: 'object',
-  apiName: 'RobotWorkOrder',
+  apiName: 'Isco4415Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RobotWorkOrder',
+    rid: 'ri.Isco4415Receipt',
   },
-} satisfies RobotWorkOrder & { internalDoNotUseMetadata: { rid: string } } as RobotWorkOrder;
+} satisfies Isco4415Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco4415Receipt;

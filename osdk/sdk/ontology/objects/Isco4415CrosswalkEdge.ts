@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FilingAction } from './FilingAction.js';
-import type { ArchiveShelf } from './ArchiveShelf.js';
+import type { Isco4415ConceptNode } from './Isco4415ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DocumentRecord {
+export namespace Isco4415CrosswalkEdge {
   export type PropertyKeys =
-    | 'confidentialityLevel'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'documentCategory'
-    | 'documentTitle'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isArchived'
-    | 'lastCopiedAt'
-    | 'retentionDays'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly filingActions: $SingleLinkAccessor<FilingAction>;
-    readonly storedDocuments: ArchiveShelf.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco4415ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidentialityLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidentialityLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,27 +58,15 @@ export namespace DocumentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DocumentCategory'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly documentCategory: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DocumentTitle'
-     */
-    readonly documentTitle: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -89,21 +82,33 @@ export namespace DocumentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsArchived'
+     *   display name: 'MappingRelation'
      */
-    readonly isArchived: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastCopiedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastCopiedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetentionDays'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly retentionDays: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace DocumentRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DocumentRecord, DocumentRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4415CrosswalkEdge, Isco4415CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DocumentRecord.Props = keyof DocumentRecord.Props,
-  > = $Osdk.Instance<DocumentRecord, OPTIONS, K>;
+    K extends keyof Isco4415CrosswalkEdge.Props = keyof Isco4415CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco4415CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DocumentRecord.Props = keyof DocumentRecord.Props,
+    K extends keyof Isco4415CrosswalkEdge.Props = keyof Isco4415CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DocumentRecord extends $ObjectTypeDefinition {
+export interface Isco4415CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DocumentRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco4415CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DocumentRecord.ObjectSet;
-    props: DocumentRecord.Props;
-    linksType: DocumentRecord.Links;
-    strictProps: DocumentRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'DocumentRecord';
-    description: 'A physical document tracked through the filing-and-copying pipeline, carrying retention and handling metadata.';
-    displayName: 'Document Record';
+    objectSet: Isco4415CrosswalkEdge.ObjectSet;
+    props: Isco4415CrosswalkEdge.Props;
+    linksType: Isco4415CrosswalkEdge.Links;
+    strictProps: Isco4415CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco4415CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-4415 concepts to external registries.';
+    displayName: 'ISCO-4415 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,30 @@ export interface DocumentRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      filingActions: $ObjectMetadata.Link<FilingAction, false>;
-      storedDocuments: $ObjectMetadata.Link<ArchiveShelf, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco4415ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidentialityLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      confidentialityLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,27 +193,15 @@ export interface DocumentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DocumentCategory'
+       *   display name: 'CrosswalkEdgeId'
        */
-      documentCategory: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DocumentTitle'
-       */
-      documentTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +217,33 @@ export interface DocumentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsArchived'
+       *   display name: 'MappingRelation'
        */
-      isArchived: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastCopiedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastCopiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetentionDays'
+       *   display name: 'RepositoryAnchorId'
        */
-      retentionDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface DocumentRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.DocumentRecord';
+    rid: 'ri.Isco4415CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DocumentRecord = {
+export const Isco4415CrosswalkEdge = {
   type: 'object',
-  apiName: 'DocumentRecord',
+  apiName: 'Isco4415CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DocumentRecord',
+    rid: 'ri.Isco4415CrosswalkEdge',
   },
-} satisfies DocumentRecord & { internalDoNotUseMetadata: { rid: string } } as DocumentRecord;
+} satisfies Isco4415CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco4415CrosswalkEdge;
