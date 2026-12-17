@@ -8,11 +8,17 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace archiveDocumentToShelf {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    confidentialityLevel: {
-      displayName: 'ConfidentialityLevel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -23,14 +29,8 @@ export namespace archiveDocumentToShelf {
       nullable: false;
       type: 'timestamp';
     };
-    documentCategory: {
-      displayName: 'DocumentCategory';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    documentTitle: {
-      displayName: 'DocumentTitle';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -40,12 +40,6 @@ export namespace archiveDocumentToShelf {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,23 +53,35 @@ export namespace archiveDocumentToShelf {
       nullable: false;
       type: 'string';
     };
-    isArchived: {
-      displayName: 'IsArchived';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastCopiedAt: {
-      displayName: 'LastCopiedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    retentionDays: {
-      displayName: 'RetentionDays';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +98,32 @@ export namespace archiveDocumentToShelf {
   };
 
   /**
-   * Marks a document as archived and assigns it to a specific archive shelf location.
+   * Record a verified crosswalk edge from ISCO-4415.
    */
   export interface Params {
-    readonly confidentialityLevel?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly documentCategory: ActionParam.PrimitiveType<'string'>;
-
-    readonly documentTitle: ActionParam.PrimitiveType<'string'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isArchived?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastCopiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly retentionDays: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace archiveDocumentToShelf {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a document as archived and assigns it to a specific archive shelf location.
+     * Record a verified crosswalk edge from ISCO-4415.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: archiveDocumentToShelf.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<archiveDocumentToShelf.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Marks a document as archived and assigns it to a specific archive shelf location.
+ * Record a verified crosswalk edge from ISCO-4415.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [confidentialityLevel]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} documentCategory
- * @param {ActionParam.PrimitiveType<"string">} documentTitle
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isArchived]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastCopiedAt]
- * @param {ActionParam.PrimitiveType<"integer">} retentionDays
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface archiveDocumentToShelf extends ActionDefinition<archiveDocumentToShelf.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'archiveDocumentToShelf';
-    description: 'Marks a document as archived and assigns it to a specific archive shelf location.';
-    displayName: 'Archive Document to Shelf';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISCO-4415.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      DocumentRecord: {
+      Isco4415CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: archiveDocumentToShelf.ParamsDefinition;
-    rid: 'ri.action.archive-document-to-shelf';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'archive-document-to-shelf';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: archiveDocumentToShelf.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'archiveDocumentToShelf';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'archive-document-to-shelf';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const archiveDocumentToShelf: archiveDocumentToShelf = {
-  apiName: 'archiveDocumentToShelf',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'archive-document-to-shelf',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
